@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "jsx": "react-jsx",
+    "jsxImportSource": "./src/framework", // This points to your framework folder
+    "moduleResolution": "node",
+    "strict": true
+  }
+}
