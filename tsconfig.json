@@ -1,14 +1,11 @@
 {
-  "compilerOptions": {
-    "target": "ESNext",
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "jsx": "react-jsx",               // Change to later for customization
-    "jsxImportSource": "./framework", 
-    "rootDir": "src",
-    "strict": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true
-  },
-  "include": ["src/**/*"]
+  "files": [],
+  "references": [
+    {
+      "path": "./packages/framework"
+    },
+    {
+      "path": "./packages/app"
+    }
+  ]
 }
