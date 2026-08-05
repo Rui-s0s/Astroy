@@ -1,4 +1,4 @@
-import { createSignal, createStore, useRef } from './framework';
+import { createSignal, createStore, useRef } from "framework";
 
 
 function eventReducer(state: any, action: any) {
@@ -30,7 +30,7 @@ function eventReducer(state: any, action: any) {
 
     case 'DELETE_EVENT': {
       const { date, index } = action.payload;
-      const updatedEvents = state.events[date].filter((_, i) => i !== index);
+      const updatedEvents = state.events[date].filter((_, i: number) => i !== index);
       return {
           ...state,
           events: {
@@ -46,11 +46,9 @@ function eventReducer(state: any, action: any) {
 }
 
 
-
 const { getState: getEventState, dispatch: dispatchEvents } = createStore(eventReducer, {
   events: {} as Record<string, string[]>
 });
-
 
 
 function getDaysInMonth(year: number, month: number) {
@@ -73,25 +71,7 @@ function getDaysInMonth(year: number, month: number) {
 }
 
 
-// Individual Day Cell Component
 function DayCell(props: { dateString: string; dayNumber: number; onSelect: () => void;}) {
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  const handleAddEvent = () => {
-    const title = inputRef.current?.value.trim();
-    if (!title) return;
-
-    dispatchEvents({
-      type: 'ADD_EVENT',
-      payload: {
-          date: props.dateString,
-          title
-      }
-    });
-
-    if (inputRef.current) inputRef.current.value = '';
-  };
-
   return (
     <div
     onClick={props.onSelect}
@@ -110,7 +90,6 @@ export function Calendar() {
   const [currentYear, setCurrentYear] = createSignal(2026);
   const [currentMonth, setCurrentMonth] = createSignal(5); // June
   
-  // ---> NEW: Track which date is currently selected (e.g., "2026-06-15")
   const [selectedDate, setSelectedDate] = createSignal<string | null>(null);
 
   const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -185,7 +164,6 @@ function EventEditor(props: { dateString: string }) {
     const text = inputRef.current?.value.trim();
     if (!text) return;
 
-
     dispatchEvents({
       type: 'ADD_EVENT',
       payload: { date: props.dateString, title: text }
@@ -202,7 +180,7 @@ function EventEditor(props: { dateString: string }) {
           const events = getEventState().events[props.dateString] || [];
           if (events.length === 0) return <p style="font-size: 12px; color: #888;">No events yet.</p>;
 
-          return events.map((eventText, index) => (
+          return events.map((eventText, index: number) => (
             <div style="display: flex; justify-content: space-between; align-items: center; background: #f9f9f9; padding: 6px; margin-bottom: 4px; border: 1px solid #ddd;">
               <span>{eventText}</span>
               <div>
@@ -242,6 +220,5 @@ function EventEditor(props: { dateString: string }) {
 
 const root = document.getElementById('app');
 if (root) {
-
   root.appendChild(Calendar());
 }

@@ -1,6 +1,3 @@
-// ============================================================================
-// 1. FINE-GRAINED REACTIVITY ENGINE
-// ============================================================================
 type Effect = () => void;
 let activeEffect: Effect | null = null;
 
@@ -45,9 +42,8 @@ export function useRef<T>(initialValue: T | null = null) {
   return { current: initialValue };
 }
 
-// ============================================================================
-// 2. FLUX ARCHITECTURE (REDUX STATE STORE)
-// ============================================================================
+
+
 export function createStore<State, Action>(
   reducer: (state: State, action: Action) => State,
   initialState: State
@@ -63,9 +59,6 @@ export function createStore<State, Action>(
   };
 }
 
-// ============================================================================
-// 3. FINE-GRAINED REACTIVE JSX RENDERING ENGINE
-// ============================================================================
 export function jsx(tag: string | Function, props: any): HTMLElement {
   // A. Handle Functional Components: e.g., <App />
   if (typeof tag === 'function') {
@@ -171,4 +164,4 @@ export function jsx(tag: string | Function, props: any): HTMLElement {
   return element;
 }
 
-export const jsxs = jsx; // Required for modern JSX compiles
+export const jsxs = jsx;

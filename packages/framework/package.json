@@ -1,0 +1,19 @@
+{
+  "name": "framework",
+  "version": "0.0.1",
+  "type": "module",
+
+  "exports": {
+    ".": "./dist/index.js",
+    "./jsx-runtime": "./dist/jsx-runtime.js",
+    "./jsx-dev-runtime": "./dist/jsx-dev-runtime.js"
+  },
+
+  "types": "./dist/index.d.ts",
+
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -p tsconfig.json --watch"
+  }
+}

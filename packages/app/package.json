@@ -1,0 +1,14 @@
+{
+  "name": "app",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "framework": "0.0.1"
+  },
+  "devDependencies": {
+    "vite": "^7.3.6"
+  }
+}
