@@ -6,12 +6,9 @@
   "devDependencies": {
     "typescript": "^7.0.2"
   },
-
   "scripts": {
-    "build": "npm run build --workspaces",
-
+    "build": "npm run build --workspace packages/framework && npm run build --workspace packages/app",
     "dev": "npm run dev --workspace app",
-
     "watch:framework": "npm run watch --workspace framework"
   }
 }
